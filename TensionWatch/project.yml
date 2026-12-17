@@ -1,0 +1,32 @@
+# Génère le projet Xcode avec XcodeGen : `brew install xcodegen && xcodegen`
+name: TensionWatch
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    watchOS: "10.0"
+targets:
+  TensionWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - TensionWatch
+    info:
+      path: TensionWatch/Info.plist
+      properties:
+        CFBundleDisplayName: Tension
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        WKApplication: true
+        WKWatchOnly: true
+        NSHealthShareUsageDescription: "Tension lit vos mesures de tension et votre fréquence cardiaque pour afficher votre historique."
+        NSHealthUpdateUsageDescription: "Tension enregistre les mesures de votre tensiomètre dans l'app Santé."
+    entitlements:
+      path: TensionWatch/TensionWatch.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.tensionwatch
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "4"
